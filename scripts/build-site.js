@@ -17,12 +17,12 @@ const pages = {
   'online-play.html': ['Virtuális játékasztal | Az Elsők Kora', 'Az Elsők Kora virtuális játékasztala: kártyaválasztás, playmat, dobókocka, körszámláló és kézi HP-kezelés.'],
   'kapcsolat.html': ['Kapcsolat | Az Elsők Kora', 'Tesztjáték, bemutató és együttműködés Az Elsők Kora kártyajátékhoz.'],
   'tortenetek.html': ['Karaktertörténetek | Az Elsők Kora', 'Az Elsők Kora fantasy világának karakterei és történetei.'],
-  'termekeink.html': ['Kártyák és kiadások | Az Elsők Kora', 'Az Elsők Kora kártyái és tervezett kiadásai.']
+  'termekeink.html': ['Termékeink | Az Elsők Kora', 'Az Elsők Kora készülő naptárai és playmatjei. Ismerd meg a tervezett termékeket.']
 };
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 fs.rmSync(output, {recursive: true, force: true});
 fs.mkdirSync(output, {recursive: true});
-for (const name of ['style.css', 'social-navigation.css', 'script.js', 'characters.js', 'playtest.js', 'data', 'images']) {
+for (const name of ['style.css', 'social-navigation.css', 'script.js', 'termekek.css', 'termekek.js', 'characters.js', 'playtest.js', 'data', 'images']) {
   fs.cpSync(path.join(source, name), path.join(output, name), {recursive: true});
 }
 fs.cpSync(path.join(root, 'public/images'), path.join(output, 'images'), {recursive: true});
@@ -35,8 +35,8 @@ const cards = factions.flatMap(([faction, label, folder]) => {
 });
 fs.writeFileSync(path.join(output, 'data/cards.json'), JSON.stringify(cards, null, 2) + '\n');
 for (const [file, [title, description]] of Object.entries(pages)) {
-  let html = fs.readFileSync(path.join(source, file === 'online-play.html' ? 'online-play-szoba-v3-3.html' : file), 'utf8');
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, '').replace(/<meta\s+name="description"[^>]*>/gi, '');
+  let html = fs.readFileSync(path.join(source, file), 'utf8');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, '').replace(/<meta\s+name="description"[^>]*>/gi, '').replace(/<link\s+rel="canonical"[^>]*>/gi, '');
   html = html.replaceAll('/Elsokora/', '/').replaceAll('href="index.html"', 'href="/"').replaceAll('href="./index.html"', 'href="/"');
   html = html.replaceAll('href="playtest.html"', 'href="online-play.html"');
   const canonical = origin + (file === 'index.html' ? '/' : '/' + file);
@@ -54,7 +54,7 @@ for (const [file, [title, description]] of Object.entries(pages)) {
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hu_HU">
 <script type="application/ld+json">${JSON.stringify(structured)}</script>
-${['kapcsolat.html', 'termekeink.html'].includes(file) ? '<meta name="robots" content="noindex, follow">' : ''}
+${['kapcsolat.html'].includes(file) ? '<meta name="robots" content="noindex, follow">' : ''}
 </head>`);
   if (file === 'index.html') html = html.replace('<a href="lapkereso.html">Lapkereső</a>', '<a href="lapkereso.html">Lapkereső</a>\n        <a href="online-play.html">Játékasztal</a>');
   if (file === 'lapkereso.html') {
@@ -102,7 +102,7 @@ ${['kapcsolat.html', 'termekeink.html'].includes(file) ? '<meta name="robots" co
   }
   fs.writeFileSync(path.join(output, file), html);
 }
-const indexed = Object.keys(pages).filter(p => !['kapcsolat.html', 'termekeink.html'].includes(p));
+const indexed = Object.keys(pages).filter(p => !['kapcsolat.html'].includes(p));
 fs.writeFileSync(path.join(output, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + indexed.map(p=>`  <url><loc>${origin}${p === 'index.html' ? '/' : '/' + p}</loc></url>`).join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 console.log(`Az Elsők Kora: ${Object.keys(pages).length} oldal, ${cards.length} kártya, 6 frakció → site/`);

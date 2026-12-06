@@ -6,7 +6,7 @@
 
 `npm start` automatikusan buildel, majd a `PORT` környezeti változó szerinti porton kiszolgálja az oldalt. A Redőnybot kalkulátora, API-jai és forrásfájljai nem részei a kiszolgált weboldalnak. A korábbi botfájlok a git történetben és forrásban megmaradnak, de a szerver kizárólag a `site/` könyvtárat szolgálja ki.
 
-A fő domain: `https://azelsokkora.hu`. Minden oldal saját title, description, canonical, Open Graph és JSON-LD adatot kap. Robots és sitemap elkészül. A még kitöltetlen kapcsolat- és termékoldal noindex jelzést kap. A hiányzó régi `playtest.html` és a verziózott szobacímek az aktuális virtuális játékasztalra irányítanak. A játékasztal meglévő funkciói megmaradnak; új többgépes szinkronizáció nem készült.
+A fő domain: `https://azelsokkora.hu`. Minden oldal saját title, description, canonical, Open Graph és JSON-LD adatot kap. Robots és sitemap elkészül. A még kitöltetlen kapcsolatoldal noindex jelzést kap; a termékbemutató bekerül az oldaltérképbe. A hiányzó régi `playtest.html` és a verziózott szobacímek az aktuális virtuális játékasztalra irányítanak. A játékasztal meglévő funkciói megmaradnak; új többgépes szinkronizáció nem készült.
 
 ## Élesítés – a hozzáférések birtokában
 
