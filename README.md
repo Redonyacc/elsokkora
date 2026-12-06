@@ -34,7 +34,7 @@ npm start
 ```
 
 A build a `public/Elsokora/` és a meglévő képmappák alapján létrehozza a `site/` mappát.
-A keresőadatokat, az oldaltérképet, a robots fájlt és a Játékasztal menüpontot is ez állítja elő.
+A keresőadatokat, az oldaltérképet és a robots fájlt is ez állítja elő. A régi Játékasztal menüpont nem jelenik meg; a Fejlesztői műhely hivatkozása megmarad.
 Ezért a forrás HTML és az élő oldal HTML-je eltérhet. A `site/` tartalmát ne szerkeszd kézzel és ne töltsd fel GitHubra.
 Az `npm start` automatikusan újraépíti, majd kiszolgálja az oldalt.
 
