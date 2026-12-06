@@ -56,7 +56,6 @@ for (const [file, [title, description]] of Object.entries(pages)) {
 <script type="application/ld+json">${JSON.stringify(structured)}</script>
 ${['kapcsolat.html'].includes(file) ? '<meta name="robots" content="noindex, follow">' : ''}
 </head>`);
-  if (file === 'index.html') html = html.replace('<a href="lapkereso.html">Lapkereső</a>', '<a href="lapkereso.html">Lapkereső</a>\n        <a href="online-play.html">Játékasztal</a>');
   if (file === 'lapkereso.html') {
     html = html.replace(/    \/\/ A fájl:[\s\S]*?    let cards = \[\];/, '    let cards = [];');
     const start = html.indexOf('    function imageUrl(');
