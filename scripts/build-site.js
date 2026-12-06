@@ -22,8 +22,13 @@ const pages = {
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 fs.rmSync(output, {recursive: true, force: true});
 fs.mkdirSync(output, {recursive: true});
-for (const name of ['style.css', 'social-navigation.css', 'script.js', 'termekek.css', 'termekek.js', 'characters.js', 'playtest.js', 'data', 'images']) {
+for (const name of ['style.css', 'social-navigation.css', 'script.js', 'termekek.css', 'termekek.js', 'characters.js', 'playtest.js', 'data']) {
   fs.cpSync(path.join(source, name), path.join(output, name), {recursive: true});
+}
+// Product/story pictures are optional: Git does not retain empty directories.
+fs.mkdirSync(path.join(output, 'images'), {recursive: true});
+if (fs.existsSync(path.join(source, 'images'))) {
+  fs.cpSync(path.join(source, 'images'), path.join(output, 'images'), {recursive: true});
 }
 fs.cpSync(path.join(root, 'public/images'), path.join(output, 'images'), {recursive: true});
 const cards = factions.flatMap(([faction, label, folder]) => {
