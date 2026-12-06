@@ -44,7 +44,7 @@ test('legacy URLs redirect locally and retain search parameters', async () => {
   }
 });
 test('old calculator, APIs and source files are not served', async () => {
-  for (const url of ['/calculate','/products','/motors','/controllers','/extras','/kalkulator.html','/server.js','/.env']) {
+  for (const url of ['/calculate','/products','/motors','/controllers','/extras','/kalkulator.html','/server.js','/.env','/archive/root/index.html']) {
     assert.equal((await fetch(origin + url)).status, 404, url);
   }
   assert.equal((await fetch(origin + '/calculate', {method: 'POST'})).status, 404);
@@ -54,7 +54,7 @@ test('crawler documents use only the AEK domain', async () => {
   assert.match(robots, /Sitemap: https:\/\/azelsokkora.hu\/sitemap.xml/);
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-  assert.equal(urls.length, 6);
+  assert.equal(urls.length, 7);
   for (const url of urls) {
     assert.equal(new URL(url).origin, 'https://azelsokkora.hu');
     assert.equal((await fetch(origin + new URL(url).pathname)).status, 200);
@@ -68,4 +68,18 @@ test('canonical host redirect stays disabled until explicitly enabled', async ()
     assert.equal(response.status, 301);
     assert.equal(response.headers.get('location'), 'https://azelsokkora.hu/lapkereso.html?q=Orion');
   } finally {delete process.env.REDIRECT_TO_CANONICAL;}
+});
+
+// Catch missing catalogue assets in the built deployment, not just in source.
+test('product catalogue and its assets are included in the deployed site', async () => {
+  const products = await (await fetch(origin + '/data/termekek.json')).json();
+  assert.deepEqual(products.map(p => p.kategoria), ['Naptárak', 'Playmatek']);
+  for (const asset of ['/termekek.js', '/termekek.css']) {
+    assert.equal((await fetch(origin + asset)).status, 200, asset);
+  }
+  const html = await (await fetch(origin + '/termekeink.html')).text();
+  assert.equal([...html.matchAll(/rel="canonical"/g)].length, 1);
+  assert.doesNotMatch(html, /noindex/);
+  assert.match(await (await fetch(origin + '/')).text(), /href="termekeink.html"/);
+  new vm.Script(await (await fetch(origin + '/termekek.js')).text());
 });
