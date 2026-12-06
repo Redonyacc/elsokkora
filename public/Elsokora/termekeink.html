@@ -1,1 +1,46 @@
-<!DOCTYPE html><html lang="hu"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Az Elsők Kora – Termékeink</title><link rel="stylesheet" href="style.css" /></head><body><nav class="topnav"><a class="brand" href="index.html">Az Elsők Kora</a><button class="menu-toggle" aria-label="Menü">☰</button><div class="nav-links"><a href="index.html">Főoldal</a><a href="szabalyok.html">Szabályok</a><a href="tortenetek.html">Karakter történetek</a><a href="termekeink.html">Termékeink</a><a href="kapcsolat.html">Kapcsolat</a></div></nav><main class="page"><section class="section page-head"><p class="eyebrow">Kártyák és kiadások</p><h1>Termékeink</h1><p>Ide kerülhetnek később az eladásra kínált kártyák, demo paklik, gyűjtői lapok, poszterek vagy naptárak. A tartalom a <strong>data/termekek.json</strong> fájlból töltődik be.</p></section><section class="section"><div id="productsList" class="product-grid"></div></section></main><footer><p>Az Elsők Kora © 2026 – készítette Gulyás Tamás</p></footer><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termékeink – Az Elsők Kora</title>
+  <meta name="description" content="Az Elsők Kora készülő naptárai és playmatjei. Ismerd meg a tervezett termékeket és a később érkező változatokat.">
+  <link rel="canonical" href="https://azelsokkora.hu/termekeink.html">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="social-navigation.css">
+  <link rel="stylesheet" href="termekek.css">
+  <script src="termekek.js" defer></script>
+</head>
+<body>
+  <nav class="topnav" aria-label="Fő navigáció">
+    <a class="brand" href="index.html">Az Elsők Kora</a>
+    <div class="nav-links">
+      <a href="index.html">Főoldal</a>
+      <a href="lapkereso.html">Lapkereső</a>
+      <a href="szabalyok.html">Játékszabályok</a>
+      <a href="termekeink.html" aria-current="page">Termékeink</a>
+      <a href="tortenetek.html">Történetek</a>
+    </div>
+  </nav>
+  <main class="page">
+    <header class="section page-head">
+      <p class="eyebrow">A világból az asztalodra</p>
+      <h1>Termékeink</h1>
+      <p>Naptárak, playmatek és Az Elsők Kora világához kapcsolódó alkotások. Itt követheted, mi készül.</p>
+      <p class="catalogue-note">Jelenleg termékbemutató. A termékek még nem rendelhetők meg.</p>
+    </header>
+    <section class="section catalogue" aria-labelledby="catalogue-title">
+      <h2 id="catalogue-title">Készülő termékeink</h2>
+      <div id="productFilters" class="product-filters" role="group" aria-label="Termékkategóriák" hidden></div>
+      <p id="productsStatus" role="status">A termékek betöltése…</p>
+      <div id="productsList" class="product-grid"></div>
+      <noscript><p>A terméklista megjelenítéséhez engedélyezd a JavaScriptet. Készülő termékeink: Az Elsők Kora naptár és playmat; jelenleg nem rendelhetők.</p></noscript>
+    </section>
+  </main>
+  <dialog id="productImageDialog" aria-label="Nagyított termékkép">
+    <button id="closeProductImage" type="button">Bezárás</button>
+    <img id="productImageLarge" alt="">
+  </dialog>
+  <footer><p>Az Elsők Kora © 2026 – készítette Gulyás Tamás</p></footer>
+</body>
+</html>
