@@ -1,20 +1,20 @@
 [
   {
-    "nev": "Az Elsők Kora – Fejlesztés alatt",
-    "ar": "Hamarosan",
+    "nev": "Az Elsők Kora – Naptár",
+    "kategoria": "Naptárak",
+    "allapot": "Tervezés alatt",
     "kep": "",
-    "leiras": "A kártyák és gyűjtői termékek jelenleg fejlesztés alatt állnak."
+    "leiras": "Tizenkét képes naptár Az Elsők Kora világának szereplőivel és hangulataival.",
+    "meret": "Egyeztetés alatt",
+    "kivitel": "Egyeztetés alatt"
   },
   {
-    "nev": "Demo pakli",
-    "ar": "Később elérhető",
+    "nev": "Az Elsők Kora – Playmat",
+    "kategoria": "Playmatek",
+    "allapot": "Tervezés alatt",
     "kep": "",
-    "leiras": "Tesztjátékhoz készülő bemutató csomag."
-  },
-  {
-    "nev": "Gyűjtői kártyák",
-    "ar": "Később elérhető",
-    "kep": "",
-    "leiras": "Karakter art alapú gyűjtői lapok, stat rendszer nélkül."
+    "leiras": "Játékszőnyeg Az Elsők Kora kártyacsatáihoz, a világ hangulatához illő grafikával.",
+    "meret": "Egyeztetés alatt",
+    "kivitel": "Egyeztetés alatt"
   }
 ]
