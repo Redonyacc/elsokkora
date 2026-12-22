@@ -121,3 +121,17 @@ test('retired character stories are not public; the game history remains', async
   assert.equal(history.status, 200);
   assert.match(await history.text(), /Miért ilyen az Elsők Kora\?/);
 });
+
+
+test('all six original faction emblems are served and displayed on the homepage', async () => {
+  const home = await (await fetch(origin + '/')).text();
+  const factions = ['fire.webp', 'steel.png', 'wind.png', 'leaf.png', 'universum.webp', 'blackhole.png'];
+  assert.equal((home.match(/class="faction-emblem"/g) || []).length, factions.length);
+  for (const filename of factions) {
+    const imagePath = '/images/factions/' + filename;
+    assert.ok(home.includes('src="' + imagePath.slice(1) + '"'), filename);
+    const response = await fetch(origin + imagePath, {method: 'HEAD'});
+    assert.equal(response.status, 200, imagePath);
+    assert.match(response.headers.get('content-type'), /^image\//);
+  }
+});
