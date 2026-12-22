@@ -15,7 +15,6 @@ const pages = {
   'szabalyok.html': ['Játékszabályok | Az Elsők Kora', 'Az Elsők Kora kártyajáték alapszabályai: dobókocka, sebzés, karakterek, passzív képességek és taktikai döntések.'],
   'elsok-kora-bemutato.html': ['A játék története | Az Elsők Kora', 'Ismerd meg Az Elsők Kora saját fejlesztésű fantasy kártyajáték történetét és világát.'],
   'kapcsolat.html': ['Kapcsolat | Az Elsők Kora', 'Tesztjáték, bemutató és együttműködés Az Elsők Kora kártyajátékhoz.'],
-  'tortenetek.html': ['Karaktertörténetek | Az Elsők Kora', 'Az Elsők Kora fantasy világának karakterei és történetei.'],
   'termekeink.html': ['Termékeink | Az Elsők Kora', 'Az Elsők Kora készülő naptárai és playmatjei. Ismerd meg a tervezett termékeket.']
 };
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -24,6 +23,8 @@ fs.mkdirSync(output, {recursive: true});
 for (const name of ['style.css', 'social-navigation.css', 'script.js', 'termekek.css', 'termekek.js', 'data']) {
   fs.cpSync(path.join(source, name), path.join(output, name), {recursive: true});
 }
+// A régi karaktertörténetek forrása megmarad, de nem kerül a nyilvános oldalra.
+fs.rmSync(path.join(output, 'data/tortenetek.json'), {force: true});
 // Product/story pictures are optional: Git does not retain empty directories.
 fs.mkdirSync(path.join(output, 'images'), {recursive: true});
 if (fs.existsSync(path.join(source, 'images'))) {

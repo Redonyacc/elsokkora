@@ -34,7 +34,7 @@ npm start
 ```
 
 A build a `public/Elsokora/` és a meglévő képmappák alapján létrehozza a `site/` mappát.
-A keresőadatokat, az oldaltérképet és a robots fájlt is ez állítja elő. A régi Playtest nem épül be a nyilvános oldalba; régi címei a főoldalra irányítanak, a Fejlesztői műhely hivatkozása megmarad.
+A keresőadatokat, az oldaltérképet és a robots fájlt is ez állítja elő. A régi Playtest és a korábbi karaktertörténetek nem épülnek be a nyilvános oldalba; a régi címek a főoldalra irányítanak. A Fejlesztői műhely és A játék története (fejlesztői filozófia) megmarad.
 Ezért a forrás HTML és az élő oldal HTML-je eltérhet. A `site/` tartalmát ne szerkeszd kézzel és ne töltsd fel GitHubra.
 Az `npm start` automatikusan újraépíti, majd kiszolgálja az oldalt.
 

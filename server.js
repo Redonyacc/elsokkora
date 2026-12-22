@@ -1,7 +1,7 @@
 const express = require('express');
 const path = require('node:path');
 const app = express();
-const retiredPlaytestPages = new Set(['playtest.html', 'online-play.html', 'online-play-szoba-v3-1.html', 'online-play-szoba-v3-2.html', 'online-play-szoba-v3-3.html']);
+const retiredPages = new Set(['playtest.html', 'online-play.html', 'online-play-szoba-v3-1.html', 'online-play-szoba-v3-2.html', 'online-play-szoba-v3-3.html', 'tortenetek.html']);
 app.disable('x-powered-by');
 app.use((req, res, next) => {
   // Enable only after DNS and HTTPS for azelsokkora.hu have been verified.
@@ -13,7 +13,7 @@ app.use((req, res, next) => {
     return res.redirect(301, destination + req.originalUrl.slice(req.path.length));
   }
   if (req.path === '/index.html') return res.redirect(301, '/' + req.originalUrl.slice(req.path.length));
-  if (retiredPlaytestPages.has(req.path.slice(1))) return res.redirect(301, '/' + req.originalUrl.slice(req.path.length));
+  if (retiredPages.has(req.path.slice(1))) return res.redirect(301, '/' + req.originalUrl.slice(req.path.length));
   next();
 });
 app.use(express.static(path.join(__dirname, 'site'), {dotfiles: 'deny'}));

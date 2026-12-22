@@ -55,7 +55,7 @@ test('crawler documents use only the AEK domain', async () => {
   assert.match(robots, /Sitemap: https:\/\/azelsokkora.hu\/sitemap.xml/);
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-  assert.equal(urls.length, 6);
+  assert.equal(urls.length, 5);
   for (const url of urls) {
     assert.equal(new URL(url).origin, 'https://azelsokkora.hu');
     assert.equal((await fetch(origin + new URL(url).pathname)).status, 200);
@@ -102,4 +102,22 @@ test('featured card is visible and the old public playtest is retired', async ()
   }
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
   assert.doesNotMatch(sitemap, /online-play|playtest/i);
+});
+
+
+test('retired character stories are not public; the game history remains', async () => {
+  const response = await fetch(origin + '/tortenetek.html', {redirect: 'manual'});
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), '/');
+  assert.equal((await fetch(origin + '/data/tortenetek.json')).status, 404);
+  assert.ok(!fs.existsSync('site/tortenetek.html'));
+  for (const filename of fs.readdirSync('site').filter(p => p.endsWith('.html'))) {
+    assert.doesNotMatch(fs.readFileSync('site/' + filename, 'utf8'), /href="[^"]*tortenetek\.html"/i);
+  }
+  const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
+  assert.doesNotMatch(sitemap, /\/tortenetek\.html/);
+  assert.match(sitemap, /\/elsok-kora-bemutato\.html/);
+  const history = await fetch(origin + '/elsok-kora-bemutato.html');
+  assert.equal(history.status, 200);
+  assert.match(await history.text(), /Miért ilyen az Elsők Kora\?/);
 });
