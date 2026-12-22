@@ -14,7 +14,8 @@ after(() => new Promise(resolve => server.close(resolve)));
 test('all six factions, card images, playmat and page links survive migration', async () => {
   const cards = await (await fetch(origin + '/data/cards.json')).json();
   assert.equal(new Set(cards.map(c => c.faction)).size, 6);
-  assert.equal(cards.length, 109);
+  assert.ok(cards.length >= 109, "A migrációs alaplistából nem tűnhetnek el kártyák.");
+  assert.equal(new Set(cards.map(card => card.image)).size, cards.length);
   for (const card of cards) {
     const response = await fetch(origin + card.image, {method: 'HEAD'});
     assert.equal(response.status, 200, card.image);
@@ -37,7 +38,7 @@ test('all six factions, card images, playmat and page links survive migration', 
   }
 });
 test('legacy URLs redirect locally and retain search parameters', async () => {
-  for (const [from, to] of [['/Elsokora','/'], ['/Elsokora/','/'], ['/Elsokora/lapkereso.html?q=Lyra','/lapkereso.html?q=Lyra'], ['/index.html','/'], ['/playtest.html','/online-play.html'], ['/online-play-szoba-v3-3.html','/online-play.html'], ['/Elsokora//example.com','/example.com']]) {
+  for (const [from, to] of [['/Elsokora','/'], ['/Elsokora/','/'], ['/Elsokora/lapkereso.html?q=Lyra','/lapkereso.html?q=Lyra'], ['/index.html','/'], ['/playtest.html','/'], ['/online-play.html','/'], ['/online-play-szoba-v3-3.html','/'], ['/online-play.html?q=Lyra','/?q=Lyra'], ['/Elsokora//example.com','/example.com']]) {
     const response = await fetch(origin + from, {redirect: 'manual'});
     assert.equal(response.status, 301, from);
     assert.equal(response.headers.get('location'), to, from);
@@ -54,7 +55,7 @@ test('crawler documents use only the AEK domain', async () => {
   assert.match(robots, /Sitemap: https:\/\/azelsokkora.hu\/sitemap.xml/);
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-  assert.equal(urls.length, 7);
+  assert.equal(urls.length, 6);
   for (const url of urls) {
     assert.equal(new URL(url).origin, 'https://azelsokkora.hu');
     assert.equal((await fetch(origin + new URL(url).pathname)).status, 200);
@@ -82,4 +83,23 @@ test('product catalogue and its assets are included in the deployed site', async
   assert.doesNotMatch(html, /noindex/);
   assert.match(await (await fetch(origin + '/')).text(), /href="termekeink.html"/);
   new vm.Script(await (await fetch(origin + '/termekek.js')).text());
+});
+
+
+test('featured card is visible and the old public playtest is retired', async () => {
+  const home = await (await fetch(origin + '/')).text();
+  assert.match(home, /class="hero-card"/);
+  assert.match(home, /src="\/images\/cards\/universum\/Aurelyn\.png"/);
+  const featuredImage = await fetch(origin + '/images/cards/universum/Aurelyn.png', {method: 'HEAD'});
+  assert.equal(featuredImage.status, 200);
+  assert.match(featuredImage.headers.get('content-type'), /^image\//);
+  for (const filename of fs.readdirSync('site').filter(p => p.endsWith('.html'))) {
+    assert.doesNotMatch(fs.readFileSync('site/' + filename, 'utf8'), /href="[^"]*(?:playtest|online-play)\.html"/i);
+  }
+  assert.ok(!fs.existsSync('site/online-play.html'));
+  for (const asset of ['/characters.js', '/playtest.js']) {
+    assert.equal((await fetch(origin + asset)).status, 404, asset);
+  }
+  const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
+  assert.doesNotMatch(sitemap, /online-play|playtest/i);
 });

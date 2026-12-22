@@ -10,11 +10,10 @@ const factions = [
   ['fire', 'Fire', 'fire'], ['wind', 'Wind', 'wind'], ['steel', 'Steel', 'steel']
 ];
 const pages = {
-  'index.html': ['Az Elsők Kora – Taktikai fantasy kártyajáték', 'Ismerd meg Az Elsők Kora világát, hat frakcióját, karaktereit és taktikai kártyacsatáit. Játékszabályok, lapkereső és virtuális játékasztal.'],
+  'index.html': ['Az Elsők Kora – Taktikai fantasy kártyajáték', 'Ismerd meg Az Elsők Kora világát, hat frakcióját, karaktereit és taktikai kártyacsatáit. Játékszabályok és lapkereső.'],
   'lapkereso.html': ['Lapkereső | Az Elsők Kora', 'Az Elsők Kora kártyái mind a hat frakcióból. Keress karakterre vagy frakcióra, és nagyítsd ki a kártyákat.'],
   'szabalyok.html': ['Játékszabályok | Az Elsők Kora', 'Az Elsők Kora kártyajáték alapszabályai: dobókocka, sebzés, karakterek, passzív képességek és taktikai döntések.'],
   'elsok-kora-bemutato.html': ['A játék története | Az Elsők Kora', 'Ismerd meg Az Elsők Kora saját fejlesztésű fantasy kártyajáték történetét és világát.'],
-  'online-play.html': ['Virtuális játékasztal | Az Elsők Kora', 'Az Elsők Kora virtuális játékasztala: kártyaválasztás, playmat, dobókocka, körszámláló és kézi HP-kezelés.'],
   'kapcsolat.html': ['Kapcsolat | Az Elsők Kora', 'Tesztjáték, bemutató és együttműködés Az Elsők Kora kártyajátékhoz.'],
   'tortenetek.html': ['Karaktertörténetek | Az Elsők Kora', 'Az Elsők Kora fantasy világának karakterei és történetei.'],
   'termekeink.html': ['Termékeink | Az Elsők Kora', 'Az Elsők Kora készülő naptárai és playmatjei. Ismerd meg a tervezett termékeket.']
@@ -22,7 +21,7 @@ const pages = {
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 fs.rmSync(output, {recursive: true, force: true});
 fs.mkdirSync(output, {recursive: true});
-for (const name of ['style.css', 'social-navigation.css', 'script.js', 'termekek.css', 'termekek.js', 'characters.js', 'playtest.js', 'data']) {
+for (const name of ['style.css', 'social-navigation.css', 'script.js', 'termekek.css', 'termekek.js', 'data']) {
   fs.cpSync(path.join(source, name), path.join(output, name), {recursive: true});
 }
 // Product/story pictures are optional: Git does not retain empty directories.
@@ -43,7 +42,6 @@ for (const [file, [title, description]] of Object.entries(pages)) {
   let html = fs.readFileSync(path.join(source, file), 'utf8');
   html = html.replace(/<title>[\s\S]*?<\/title>/i, '').replace(/<meta\s+name="description"[^>]*>/gi, '').replace(/<link\s+rel="canonical"[^>]*>/gi, '');
   html = html.replaceAll('/Elsokora/', '/').replaceAll('href="index.html"', 'href="/"').replaceAll('href="./index.html"', 'href="/"');
-  html = html.replaceAll('href="playtest.html"', 'href="online-play.html"');
   const canonical = origin + (file === 'index.html' ? '/' : '/' + file);
   const structured = file === 'index.html' ? {
     '@context': 'https://schema.org', '@type': 'WebSite', name: 'Az Elsők Kora', alternateName: 'AEK', url: origin + '/', inLanguage: 'hu-HU', description
@@ -83,26 +81,6 @@ ${['kapcsolat.html'].includes(file) ? '<meta name="robots" content="noindex, fol
     }
 ` + html.slice(end);
     html = html.replace('A képfájlneveket a nyilvános GitHub-tárhelyről olvassuk be.', 'A kártyák az Elsők Kora saját weboldaláról töltődnek be.');
-  }
-  if (file === 'online-play.html') {
-    html = html.replace(/^if\(location.protocol==='file:'\).*\n/m, '').replace(/^const sources=\[.*\n/m, '');
-    const start = html.indexOf('async function loadCards(){');
-    const end = html.indexOf('function openPicker(', start);
-    if (start < 0 || end < 0) throw Error('Játékasztal forrásszerkezete megváltozott');
-    html = html.slice(0, start) + `async function loadCards(){
-  factions.forEach(label=>{allCards[label]=[]});
-  try {
-    const response=await fetch('/data/cards.json');
-    if(!response.ok)throw Error(response.status);
-    const cards=await response.json();
-    if(!Array.isArray(cards))throw Error('Hibás kártyalista');
-    cards.forEach(c=>{if(allCards[c.label])allCards[c.label].push({name:c.name,src:c.image,faction:c.label})});
-  } catch(error) {log('A kártyalista nem tölthető be. Frissítsd az oldalt az újrapróbáláshoz.');}
-  renderPicker();
-}
-` + html.slice(end);
-    html = html.replace('Ellenőrizd az internetet és a GitHub API-t.', 'Ellenőrizd az internetkapcsolatot, majd frissítsd az oldalt.');
-    html = html.replace('<header><h1>', '<header><a href="/">← Főoldal</a><h1>');
   }
   fs.writeFileSync(path.join(output, file), html);
 }

@@ -8,7 +8,7 @@ A működő weboldal: https://azelsokkora.hu/
 | --- | --- |
 | `public/Elsokora/` | A weboldal szerkeszthető HTML-, CSS- és JavaScript-fájljai |
 | `public/Elsokora/index.html` | Főoldal és a főoldali menü |
-| `public/Elsokora/online-play.html` | A használt virtuális játékasztal forrása |
+| `public/Elsokora/online-play.html` | A korábbi virtuális játékasztal megőrzött forrása; nem része a nyilvános oldalnak |
 | `public/Elsokora/data/termekek.json` | Terméknevek, kategóriák, leírások, állapotok, méret és kivitel |
 | `public/Elsokora/images/` | Termék- és történetképek |
 | `public/images/`, `public/blackhole/`, `public/fire/`, `public/leaf/`, `public/steel/`, `public/wind/` | Meglévő kártyaképek és playmat; a helyük megmarad |
@@ -34,7 +34,7 @@ npm start
 ```
 
 A build a `public/Elsokora/` és a meglévő képmappák alapján létrehozza a `site/` mappát.
-A keresőadatokat, az oldaltérképet és a robots fájlt is ez állítja elő. A régi Játékasztal menüpont nem jelenik meg; a Fejlesztői műhely hivatkozása megmarad.
+A keresőadatokat, az oldaltérképet és a robots fájlt is ez állítja elő. A régi Playtest nem épül be a nyilvános oldalba; régi címei a főoldalra irányítanak, a Fejlesztői műhely hivatkozása megmarad.
 Ezért a forrás HTML és az élő oldal HTML-je eltérhet. A `site/` tartalmát ne szerkeszd kézzel és ne töltsd fel GitHubra.
 Az `npm start` automatikusan újraépíti, majd kiszolgálja az oldalt.
 
