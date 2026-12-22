@@ -14,7 +14,8 @@ after(() => new Promise(resolve => server.close(resolve)));
 test('all six factions, card images, playmat and page links survive migration', async () => {
   const cards = await (await fetch(origin + '/data/cards.json')).json();
   assert.equal(new Set(cards.map(c => c.faction)).size, 6);
-  assert.equal(cards.length, 109);
+  assert.ok(cards.length >= 109, "A migrációs alaplistából nem tűnhetnek el kártyák.");
+  assert.equal(new Set(cards.map(card => card.image)).size, cards.length);
   for (const card of cards) {
     const response = await fetch(origin + card.image, {method: 'HEAD'});
     assert.equal(response.status, 200, card.image);
@@ -82,4 +83,27 @@ test('product catalogue and its assets are included in the deployed site', async
   assert.doesNotMatch(html, /noindex/);
   assert.match(await (await fetch(origin + '/')).text(), /href="termekeink.html"/);
   new vm.Script(await (await fetch(origin + '/termekek.js')).text());
+});
+
+
+test('featured Aurelyn card is visible on the homepage', async () => {
+  const home = await (await fetch(origin + '/')).text();
+  assert.match(home, /class="hero-card"/);
+  assert.match(home, /src="\/images\/cards\/universum\/Aurelyn\.png"/);
+  const featuredImage = await fetch(origin + '/images/cards/universum/Aurelyn.png', {method: 'HEAD'});
+  assert.equal(featuredImage.status, 200);
+  assert.match(featuredImage.headers.get('content-type'), /^image\//);
+});
+
+test('all six original faction emblems are served and displayed on the homepage', async () => {
+  const home = await (await fetch(origin + '/')).text();
+  const factions = ['fire.webp', 'steel.png', 'wind.png', 'leaf.png', 'universum.webp', 'blackhole.png'];
+  assert.equal((home.match(/class="faction-emblem"/g) || []).length, factions.length);
+  for (const filename of factions) {
+    const imagePath = '/images/factions/' + filename;
+    assert.ok(home.includes('src="' + imagePath.slice(1) + '"'), filename);
+    const response = await fetch(origin + imagePath, {method: 'HEAD'});
+    assert.equal(response.status, 200, imagePath);
+    assert.match(response.headers.get('content-type'), /^image\//);
+  }
 });
