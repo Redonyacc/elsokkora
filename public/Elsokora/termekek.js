@@ -4,6 +4,8 @@ const statusLine = document.getElementById("productsStatus");
 const filters = document.getElementById("productFilters");
 const dialog = document.getElementById("productImageDialog");
 const largeImage = document.getElementById("productImageLarge");
+const categories = ["Mind", "Naptárak", "Playmatek", "Aktuális kártyalapok"];
+const productFolders = new Set(["naptar", "playmat", "aktualis-kartyalapok", "mind"]);
 document.getElementById("closeProductImage").addEventListener("click", () => dialog.close());
 
 function element(tag, text, className) {
@@ -17,13 +19,13 @@ function render(products, category) {
   const visible = products.filter(p => category === "Mind" || p.kategoria === category);
   for (const product of visible) {
     const card = element("article", "", "product-card");
-    // Only local filenames inside images/ are accepted.
-    if (product.kep && /^[^/\\\\]+\.(png|jpe?g|webp|avif)$/i.test(product.kep)) {
+    // Only local filenames in known product folders (or legacy images/) are accepted.
+    if (product.kep && /^[^/\\\\]+\.(png|jpe?g|webp|avif|gif)$/i.test(product.kep)) {
       const button = element("button", "", "product-picture");
       button.type = "button";
       button.setAttribute("aria-label", product.nev + " – kép nagyítása");
       const image = element("img");
-      image.src = "images/" + encodeURIComponent(product.kep);
+      image.src = (productFolders.has(product.mappa) ? "termekeink/" + product.mappa + "/" : "images/") + encodeURIComponent(product.kep);
       image.alt = product.nev;
       image.loading = "lazy";
       image.addEventListener("error", () => button.replaceWith(element("div", "A termékkép hamarosan érkezik", "placeholder-img")));
@@ -38,8 +40,9 @@ function render(products, category) {
       card.append(element("div", "A termékkép hamarosan érkezik", "placeholder-img"));
     }
     card.append(element("p", product.kategoria, "product-category"),
-      element("h3", product.nev), element("p", product.leiras),
+      element("h3", product.nev),
       element("p", product.allapot || "Bemutató", "product-state"));
+    if (product.leiras) card.insertBefore(element("p", product.leiras), card.lastChild);
     const details = element("details");
     details.append(element("summary", "Termékadatok"));
     const data = element("dl");
@@ -47,7 +50,7 @@ function render(products, category) {
       data.append(element("dt", label), element("dd", value || "Egyeztetés alatt"));
     }
     details.append(data);
-    card.append(details);
+    if (product.meret || product.kivitel) card.append(details);
     list.append(card);
   }
   statusLine.textContent = visible.length ? visible.length + " készülő termék · Jelenleg nem rendelhető" : "Ebben a kategóriában még nincs termék.";
@@ -58,7 +61,7 @@ async function loadCatalogue() {
     if (!response.ok) throw new Error("Betöltési hiba");
     const products = await response.json();
     if (!Array.isArray(products) || products.some(p => !p || typeof p.nev !== "string" || typeof p.kategoria !== "string")) throw new Error("Hibás terméklista");
-    for (const category of ["Mind", ...new Set(products.map(p => p.kategoria))]) {
+    for (const category of categories) {
       const button = element("button", category);
       button.type = "button";
       button.setAttribute("aria-pressed", String(category === "Mind"));

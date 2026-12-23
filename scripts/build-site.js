@@ -17,7 +17,7 @@ const pages = {
   'online-play.html': ['Virtuális játékasztal | Az Elsők Kora', 'Az Elsők Kora virtuális játékasztala: kártyaválasztás, playmat, dobókocka, körszámláló és kézi HP-kezelés.'],
   'kapcsolat.html': ['Kapcsolat | Az Elsők Kora', 'Tesztjáték, bemutató és együttműködés Az Elsők Kora kártyajátékhoz.'],
   'tortenetek.html': ['Karaktertörténetek | Az Elsők Kora', 'Az Elsők Kora fantasy világának karakterei és történetei.'],
-  'termekeink.html': ['Termékeink | Az Elsők Kora', 'Az Elsők Kora készülő naptárai és playmatjei. Ismerd meg a tervezett termékeket.']
+  'termekeink.html': ['Termékeink | Az Elsők Kora', 'Az Elsők Kora naptárai, playmatjei, aktuális kártyalapjai és egyéb bemutató termékei.']
 };
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 fs.rmSync(output, {recursive: true, force: true});
@@ -31,6 +31,7 @@ if (fs.existsSync(path.join(source, 'images'))) {
   fs.cpSync(path.join(source, 'images'), path.join(output, 'images'), {recursive: true});
 }
 fs.cpSync(path.join(root, 'public/images'), path.join(output, 'images'), {recursive: true});
+require('./build-products').buildProducts(source, output);
 const cards = factions.flatMap(([faction, label, folder]) => {
   if (faction !== 'universum') fs.cpSync(path.join(root, 'public', folder), path.join(output, folder), {recursive: true});
   return fs.readdirSync(path.join(root, 'public', folder)).filter(name => /\.(png|jpe?g|webp|gif)$/i.test(name)).map(filename => ({

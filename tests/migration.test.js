@@ -74,7 +74,13 @@ test('canonical host redirect stays disabled until explicitly enabled', async ()
 // Catch missing catalogue assets in the built deployment, not just in source.
 test('product catalogue and its assets are included in the deployed site', async () => {
   const products = await (await fetch(origin + '/data/termekek.json')).json();
-  assert.deepEqual(products.map(p => p.kategoria), ['Naptárak', 'Playmatek']);
+  assert.ok(Array.isArray(products));
+  for (const product of products) {
+    const folder = product.mappa ? '/termekeink/' + product.mappa + '/' : '/images/';
+    const response = await fetch(origin + folder + encodeURIComponent(product.kep), {method: 'HEAD'});
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /^image\//);
+  }
   for (const asset of ['/termekek.js', '/termekek.css']) {
     assert.equal((await fetch(origin + asset)).status, 200, asset);
   }
@@ -106,4 +112,29 @@ test('all six original faction emblems are served and displayed on the homepage'
     assert.equal(response.status, 200, imagePath);
     assert.match(response.headers.get('content-type'), /^image\//);
   }
+});
+
+test('product folders generate a fresh catalogue from image files only', () => {
+  const os = require('node:os');
+  const path = require('node:path');
+  const {buildProducts} = require('../scripts/build-products');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aek-products-'));
+  try {
+    const source = path.join(root, 'source'), output = path.join(root, 'output');
+    fs.mkdirSync(path.join(source, 'data'), {recursive: true});
+    fs.mkdirSync(path.join(output, 'data'), {recursive: true});
+    fs.writeFileSync(path.join(source, 'data/termekek.json'), '[]');
+    for (const [dir, filename] of [['naptar', '2027 naptár.webp'], ['playmat', 'playmat.png'], ['aktualis-kartyalapok', 'Varkon.JPG'], ['mind', 'egyéb.avif']]) {
+      const current = path.join(source, 'termekeink', dir);
+      fs.mkdirSync(current, {recursive: true});
+      fs.writeFileSync(path.join(current, filename), 'fixture');
+      fs.writeFileSync(path.join(current, '.gitkeep'), '');
+      fs.writeFileSync(path.join(current, 'readme.txt'), '');
+    }
+    const products = buildProducts(source, output);
+    assert.deepEqual(products.map(p => p.kategoria), ['Naptárak', 'Playmatek', 'Aktuális kártyalapok', 'Egyéb']);
+    products.forEach(p => assert.ok(fs.existsSync(path.join(output, 'termekeink', p.mappa, p.kep))));
+    fs.unlinkSync(path.join(source, 'termekeink/playmat/playmat.png'));
+    assert.equal(buildProducts(source, output).some(p => p.mappa === 'playmat'), false);
+  } finally { fs.rmSync(root, {recursive: true, force: true}); }
 });

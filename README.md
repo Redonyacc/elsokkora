@@ -9,7 +9,8 @@ A működő weboldal: https://azelsokkora.hu/
 | `public/Elsokora/` | A weboldal szerkeszthető HTML-, CSS- és JavaScript-fájljai |
 | `public/Elsokora/index.html` | Főoldal és a főoldali menü |
 | `public/Elsokora/online-play.html` | A használt virtuális játékasztal forrása |
-| `public/Elsokora/data/termekek.json` | Terméknevek, kategóriák, leírások, állapotok, méret és kivitel |
+| `public/Elsokora/data/termekek.json` | Opcionális meglévő termékadatok és kategóriasablonok |
+| `public/Elsokora/termekeink/` | A termékfotók automatikusan beolvasott mappái |
 | `public/Elsokora/images/` | Termék- és történetképek |
 | `public/images/`, `public/blackhole/`, `public/fire/`, `public/leaf/`, `public/steel/`, `public/wind/` | Meglévő kártyaképek és playmat; a helyük megmarad |
 | `scripts/build-site.js` | Az éles oldal összeállítása és keresőadatai |
@@ -19,10 +20,13 @@ A működő weboldal: https://azelsokkora.hu/
 
 ## Termék hozzáadása
 
-A `public/Elsokora/data/termekek.json` listába adj új elemet a meglévők mintájára.
-A `kep` mezőbe az `images/` mappába feltöltött kép fájlneve kerülhet, például `naptar.webp`.
-Üres képmezőnél „A termékkép hamarosan érkezik” felirat látszik.
-A felület bemutató: nincs kosár, rendelés vagy fizetés. A JSON szerkesztése és a kép GitHubra feltöltése után új telepítés szükséges; külön adminisztrációs feltöltőfelület nincs.
+Töltsd fel a termékfotókat a megfelelő mappába a GitHubon:
+- `public/Elsokora/termekeink/naptar/` — Naptárak
+- `public/Elsokora/termekeink/playmat/` — Playmatek
+- `public/Elsokora/termekeink/aktualis-kartyalapok/` — Aktuális kártyalapok
+- `public/Elsokora/termekeink/mind/` — egyéb termékek, a Mind fülön
+
+A Mind fül az összes mappa képeit megjeleníti; nem kell ugyanazt a képet kétszer feltölteni. A képekből (PNG, JPG, WEBP, AVIF, GIF) az összeállítás automatikusan terméklistát generál. Egy képfájl egy termékkártya, a fájlnév adja a nevet. Kép törlésekor a termék eltűnik a következő telepítés után. A felület bemutató: nincs kosár, rendelés vagy fizetés. A GitHubra feltöltés után új telepítés szükséges; a JSON és HTML kézi szerkesztése nem szükséges.
 
 ## Telepítés és ellenőrzés
 
