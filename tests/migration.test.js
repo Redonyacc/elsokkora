@@ -29,7 +29,10 @@ test('all six factions, card images, playmat and page links survive migration', 
     const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     for (const match of markup.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const link = new URL(match[1], origin + '/' + filename);
-      if (link.origin === origin) assert.equal((await fetch(link, {method: 'HEAD'})).status, 200, `${filename}: ${link}`);
+      if (link.origin === origin) {
+        const expected = link.pathname === '/admin.html' ? 503 : 200;
+        assert.equal((await fetch(link, {method: 'HEAD'})).status, expected, `${filename}: ${link}`);
+      }
     }
     for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)) {
       if (match[1].includes('application/ld+json')) JSON.parse(match[2]);

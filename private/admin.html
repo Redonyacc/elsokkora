@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Felhasználók | Az Elsők Kora</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/social-navigation.css">
+  <link rel="stylesheet" href="/account.css">
+  <script src="/account.js" defer></script>
+</head>
+<body data-account-page="admin">
+  <nav class="topnav" aria-label="Fő navigáció"><a class="brand" href="/">Az Elsők Kora</a><div class="nav-links"><a href="/">Főoldal</a><a href="/fiok.html">Saját fiók</a></div></nav>
+  <main class="account-admin">
+    <p class="eyebrow">Adminfelület</p>
+    <h1>Felhasználók</h1>
+    <p>A regisztrált fiókok és az utolsó bejelentkezésük. Ez nem élő látogatólista: a nézelődő vendégek és az éppen online felhasználók nem azonosíthatók belőle.</p>
+    <p id="account-status" role="status" aria-live="polite">A felhasználók betöltése…</p>
+    <div class="account-table-scroll">
+      <table id="users-table" hidden>
+        <caption>Regisztrált felhasználók — időpontok budapesti idő szerint</caption>
+        <thead><tr><th scope="col">Név</th><th scope="col">E-mail</th><th scope="col">Regisztráció</th><th scope="col">Utolsó belépés</th><th scope="col">E-mail megerősítve</th><th scope="col">Belépési mód</th></tr></thead>
+        <tbody id="users-body"></tbody>
+      </table>
+    </div>
+    <div id="users-pager" hidden class="account-switch"><button id="users-prev" type="button" disabled>Előző oldal</button><span id="users-page"></span><button id="users-next" type="button">Következő oldal</button><button id="users-refresh" type="button">Frissítés</button></div>
+    <button id="account-signout" class="btn ghost" type="button">Kijelentkezés</button>
+  </main>
+</body>
+</html>
