@@ -10,6 +10,8 @@ const factions = [
   ['fire', 'Fire', 'fire'], ['wind', 'Wind', 'wind'], ['steel', 'Steel', 'steel']
 ];
 const pages = {
+  'belepes.html': ['Belépés és regisztráció | Az Elsők Kora', 'Lépj be e-maillel vagy Google-fiókkal Az Elsők Kora közösségébe.'],
+  'fiok.html': ['Saját fiók | Az Elsők Kora', 'Az Elsők Kora fiókadatai és belépési beállításai.'],
   'index.html': ['Az Elsők Kora – Taktikai fantasy kártyajáték', 'Ismerd meg Az Elsők Kora világát, hat frakcióját, karaktereit és taktikai kártyacsatáit. Játékszabályok, lapkereső és virtuális játékasztal.'],
   'lapkereso.html': ['Lapkereső | Az Elsők Kora', 'Az Elsők Kora kártyái mind a hat frakcióból. Keress karakterre vagy frakcióra, és nagyítsd ki a kártyákat.'],
   'szabalyok.html': ['Játékszabályok | Az Elsők Kora', 'Az Elsők Kora kártyajáték alapszabályai: dobókocka, sebzés, karakterek, passzív képességek és taktikai döntések.'],
@@ -22,7 +24,7 @@ const pages = {
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 fs.rmSync(output, {recursive: true, force: true});
 fs.mkdirSync(output, {recursive: true});
-for (const name of ['style.css', 'social-navigation.css', 'script.js', 'termekek.css', 'termekek.js', 'characters.js', 'playtest.js', 'data']) {
+for (const name of ['style.css', 'social-navigation.css', 'script.js', 'termekek.css', 'termekek.js', 'characters.js', 'playtest.js', 'account.css', 'account.js', 'data']) {
   fs.cpSync(path.join(source, name), path.join(output, name), {recursive: true});
 }
 // Product/story pictures are optional: Git does not retain empty directories.
@@ -60,7 +62,7 @@ for (const [file, [title, description]] of Object.entries(pages)) {
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hu_HU">
 <script type="application/ld+json">${JSON.stringify(structured)}</script>
-${['kapcsolat.html'].includes(file) ? '<meta name="robots" content="noindex, follow">' : ''}
+${['kapcsolat.html', 'belepes.html', 'fiok.html'].includes(file) ? '<meta name="robots" content="noindex, follow">' : ''}
 </head>`);
   if (file === 'lapkereso.html') {
     html = html.replace(/    \/\/ A fájl:[\s\S]*?    let cards = \[\];/, '    let cards = [];');
@@ -105,9 +107,13 @@ ${['kapcsolat.html'].includes(file) ? '<meta name="robots" content="noindex, fol
     html = html.replace('Ellenőrizd az internetet és a GitHub API-t.', 'Ellenőrizd az internetkapcsolatot, majd frissítsd az oldalt.');
     html = html.replace('<header><h1>', '<header><a href="/">← Főoldal</a><h1>');
   }
+  if (!html.includes('src="/account.js"')) html = html.replace('</head>', '<script src="/account.js" defer></script>\n</head>');
+  if (!['belepes.html', 'fiok.html'].includes(file)) {
+    html = html.replace('<div class="nav-links">', '<div class="nav-links"><a href="/belepes.html" data-account-link hidden>Belépés / Regisztráció</a>');
+  }
   fs.writeFileSync(path.join(output, file), html);
 }
-const indexed = Object.keys(pages).filter(p => !['kapcsolat.html'].includes(p));
+const indexed = Object.keys(pages).filter(p => !['kapcsolat.html', 'belepes.html', 'fiok.html'].includes(p));
 fs.writeFileSync(path.join(output, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + indexed.map(p=>`  <url><loc>${origin}${p === 'index.html' ? '/' : '/' + p}</loc></url>`).join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 console.log(`Az Elsők Kora: ${Object.keys(pages).length} oldal, ${cards.length} kártya, 6 frakció → site/`);

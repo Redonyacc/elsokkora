@@ -45,3 +45,9 @@ Az `npm start` automatikusan újraépíti, majd kiszolgálja az oldalt.
 A `node_modules/` telepített függőségeket tartalmaz: nem kerül GitHubra, az `npm ci` hozza létre a `package-lock.json` alapján.
 A főágba összevonás a tárhely beállításaitól függően automatikus élesítést indíthat.
 A domainbeállításokról a `MIGRATION.md` ír.
+
+## Regisztráció és adminlista
+
+E-mailes és Google-belépés, megerősítő és jelszó-visszaállító e-mail, saját fiók és védett felhasználólista készült. Alapállapotban nincs aktiválva; a weboldal fiók nélkül továbbra is használható. A fiókok Supabase Authban tárolódnak, nem ebben a tárolóban.
+
+A szolgáltatói bekötés, az adminazonosító és a Render-beállítások leírása: [Fiókok beállítása](docs/FIOKOK_BEALLITASA.md).

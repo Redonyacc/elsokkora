@@ -1,0 +1,31 @@
+.account-wrap { width: min(660px, calc(100% - 2rem)); margin: 3rem auto; line-height: 1.7; }
+.account-admin { width: min(1300px, calc(100% - 2rem)); margin: 3rem auto; line-height: 1.7; }
+.account-wrap h1, .account-admin h1 { font-size: clamp(2.4rem, 6vw, 4rem); text-shadow: none; }
+.account-wrap h2 { font-size: 1.55rem; margin-top: 1.5rem; }
+.account-wrap a, .account-admin a, footer a { color: #d4af37; }
+#account-controls { padding: 1.3rem; margin-top: 1.5rem; border: 1px solid #8c6b1f; background: #0c0d12; min-width: 0; }
+.account-wrap form { display: grid; gap: .65rem; margin-block: 1.5rem; }
+.account-wrap form[hidden], [hidden] { display: none !important; }
+.account-wrap input:not([type="checkbox"]) { box-sizing: border-box; width: 100%; padding: .8rem; font: inherit; background: #191b23; border: 1px solid #82765c; color: #f2f0ea; border-radius: 3px; }
+.account-wrap label { display: block; }
+.account-wrap .account-check { display: flex; align-items: flex-start; gap: .65rem; margin-block: 1rem; }
+.account-check input { flex: 0 0 auto; margin-top: .55rem; }
+.account-switch { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
+.account-switch button { background: transparent; color: #d4af37; border: 1px solid #8c6b1f; padding: .7rem; font: inherit; cursor: pointer; }
+.account-switch button[aria-pressed="true"] { background: #d4af37; color: #080808; }
+.account-wrap button { cursor: pointer; font-family: inherit; }
+.account-wrap button:disabled, .account-admin button:disabled { opacity: .5; cursor: not-allowed; }
+.account-wrap :focus-visible, .account-admin :focus-visible { outline: 2px solid #d4af37; outline-offset: 4px; }
+#account-status { min-height: 1.7em; color: #ece0b9; }
+#account-status[data-error="true"] { color: #ffb4a8; }
+.account-note { color: #c6c1b6; font-size: .95rem; }
+#google-section { border-top: 1px solid #8c6b1f; margin-top: 1.5rem; }
+.account-wrap dl { display: grid; grid-template-columns: auto 1fr; gap: .8rem 1rem; }
+.account-wrap dd { margin: 0; overflow-wrap: anywhere; }
+.account-wrap summary { cursor: pointer; color: #d4af37; }
+.account-table-scroll { overflow-x: auto; }
+.account-admin table { width: 100%; border-collapse: collapse; }
+.account-admin th, .account-admin td { padding: .8rem; border: 1px solid #665328; text-align: left; overflow-wrap: anywhere; }
+.account-admin th { color: #d4af37; }
+.account-admin caption { text-align: left; margin-bottom: .8rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Belépés és regisztráció | Az Elsők Kora</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/social-navigation.css">
+  <link rel="stylesheet" href="/account.css">
+  <script src="/account.js" defer></script>
+</head>
+<body data-account-page="login">
+  <nav class="topnav" aria-label="Fő navigáció">
+    <a class="brand" href="/">Az Elsők Kora</a>
+    <div class="nav-links"><a href="/">Főoldal</a><a href="/lapkereso.html">Lapkereső</a><a href="/termekeink.html">Termékeink</a></div>
+  </nav>
+  <main class="account-wrap">
+    <p class="eyebrow">Az Elsők Kora közössége</p>
+    <h1>Üdvözlünk!</h1>
+    <p>A honlapot fiók nélkül is böngészheted. Itt létrehozhatod saját fiókodat, vagy beléphetsz a meglévővel.</p>
+    <p id="account-status" role="status" aria-live="polite">A belépés állapotának ellenőrzése…</p>
+    <noscript>A belépéshez engedélyezd a JavaScriptet. A honlap többi része fiók nélkül is elérhető.</noscript>
+    <fieldset id="account-controls" disabled>
+      <legend class="sr-only">Belépési lehetőségek</legend>
+      <div class="account-switch" role="group" aria-label="Belépési mód">
+        <button type="button" data-mode="signin" aria-pressed="true">Belépés</button>
+        <button type="button" data-mode="signup" aria-pressed="false">Regisztráció</button>
+        <button type="button" data-mode="reset" aria-pressed="false">Elfelejtett jelszó</button>
+      </div>
+      <form id="signin-form">
+        <h2>Belépés e-maillel</h2>
+        <label for="signin-email">E-mail-cím</label>
+        <input id="signin-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+        <label for="signin-password">Jelszó</label>
+        <input id="signin-password" name="password" type="password" autocomplete="current-password" maxlength="1024" required>
+        <button class="btn" type="submit">Belépés</button>
+      </form>
+      <form id="signup-form" hidden>
+        <h2>Új fiók létrehozása</h2>
+        <label for="signup-name">Név vagy becenév</label>
+        <input id="signup-name" name="name" autocomplete="nickname" minlength="2" maxlength="100" required>
+        <label for="signup-email">E-mail-cím</label>
+        <input id="signup-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+        <label for="signup-password">Jelszó — legalább 12 karakter</label>
+        <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+        <label for="signup-repeat">Jelszó még egyszer</label>
+        <input id="signup-repeat" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+        <label class="account-check"><input name="privacy" type="checkbox" required> Elolvastam a fiók adatkezelési tájékoztatóját.</label>
+        <button class="btn" type="submit">Regisztráció</button>
+        <p>A regisztráció után erősítsd meg az e-mail-címedet a kapott levélben.</p>
+      </form>
+      <form id="reset-form" hidden>
+        <h2>Elfelejtett jelszó</h2>
+        <label for="reset-email">A fiók e-mail-címe</label>
+        <input id="reset-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <button class="btn" type="submit">Visszaállító levél kérése</button>
+      </form>
+      <section id="google-section" hidden aria-labelledby="google-heading">
+        <h2 id="google-heading">Google-fiókkal</h2>
+        <p>A Google-belépés az első alkalommal létrehozza a fiókodat.</p>
+        <label class="account-check"><input id="google-privacy" type="checkbox"> Elolvastam a fiók adatkezelési tájékoztatóját.</label>
+        <button id="google-signin" class="btn ghost" type="button">Folytatás Google-fiókkal</button>
+      </section>
+    </fieldset>
+    <p><a id="account-privacy" hidden>Fiók adatkezelési tájékoztatója</a></p>
+    <p class="account-note">A fiókhoz tartozó nevet, e-mail-címet, regisztrációs időt és utolsó belépést az oldal kezelője látja. A jelszavad nem jelenik meg az adminfelületen.</p>
+  </main>
+  <footer><p>Az Elsők Kora · <a href="/">Vissza a főoldalra</a></p></footer>
+</body>
+</html>

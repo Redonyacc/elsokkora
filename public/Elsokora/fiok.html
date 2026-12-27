@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Saját fiók | Az Elsők Kora</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/social-navigation.css">
+  <link rel="stylesheet" href="/account.css">
+  <script src="/account.js" defer></script>
+</head>
+<body data-account-page="profile">
+  <nav class="topnav" aria-label="Fő navigáció"><a class="brand" href="/">Az Elsők Kora</a><div class="nav-links"><a href="/">Főoldal</a><a href="/termekeink.html">Termékeink</a></div></nav>
+  <main class="account-wrap">
+    <p class="eyebrow">Az Elsők Kora közössége</p>
+    <h1>Saját fiók</h1>
+    <p id="account-status" role="status" aria-live="polite">A fiók betöltése…</p>
+    <p id="login-link" hidden><a href="/belepes.html">Belépés vagy regisztráció</a></p>
+    <section id="profile-details" hidden aria-label="Fiókadatok">
+      <dl><dt>Név</dt><dd id="profile-name"></dd><dt>E-mail-cím</dt><dd id="profile-email"></dd><dt>Regisztráció</dt><dd id="profile-created"></dd><dt>Utolsó belépés</dt><dd id="profile-last"></dd></dl>
+      <p><a id="admin-link" href="/admin.html" hidden>Adminfelület megnyitása</a></p>
+      <button id="account-signout" class="btn ghost" type="button">Kijelentkezés</button>
+      <details id="password-details">
+        <summary>Jelszó beállítása vagy módosítása</summary>
+        <form id="password-form">
+          <label for="new-password">Új jelszó — legalább 12 karakter</label><input id="new-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          <label for="new-password-repeat">Új jelszó még egyszer</label><input id="new-password-repeat" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          <button class="btn" type="submit">Jelszó mentése</button>
+        </form>
+      </details>
+      <p>Ha a fiókod törlését kéred, írj az <a href="mailto:elsokkora@gmail.com">elsokkora@gmail.com</a> címre a fiókhoz tartozó e-mail-címről.</p>
+    </section>
+  </main>
+  <footer><p>Az Elsők Kora · <a href="/">Vissza a főoldalra</a></p></footer>
+</body>
+</html>

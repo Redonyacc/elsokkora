@@ -1,3 +1,6 @@
 node_modules
 .env
 site/
+
+.env.*
+!.env.example
